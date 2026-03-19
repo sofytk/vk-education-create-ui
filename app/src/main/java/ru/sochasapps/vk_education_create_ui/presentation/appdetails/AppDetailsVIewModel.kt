@@ -1,7 +1,6 @@
-package ru.sochasapps.vk_education_create_ui.appdetails
+package ru.sochasapps.vk_education_create_ui.presentation.appdetails
 
 import android.util.Log
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel

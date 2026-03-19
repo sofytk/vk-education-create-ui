@@ -1,18 +1,14 @@
-package ru.sochasapps.vk_education_create_ui.navigation
+package ru.sochasapps.vk_education_create_ui.presentation.navigation
 
 import android.util.Log
 import androidx.compose.runtime.Composable
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import ru.sochasapps.vk_education_create_ui.appdetails.AppDetailsContent
-import ru.sochasapps.vk_education_create_ui.appdetails.AppDetailsScreen
-import ru.sochasapps.vk_education_create_ui.appdetails.AppDetailsState
-import ru.sochasapps.vk_education_create_ui.appslist.AppsListScreen
-import ru.sochasapps.vk_education_create_ui.domain.appdetails.MockData
+import ru.sochasapps.vk_education_create_ui.presentation.appdetails.AppDetailsScreen
+import ru.sochasapps.vk_education_create_ui.presentation.appslist.AppsListScreen
 
 @Composable
 fun AppNavigation(){

@@ -1,4 +1,4 @@
-package ru.sochasapps.vk_education_create_ui.appdetails
+package ru.sochasapps.vk_education_create_ui.presentation.appdetails
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
