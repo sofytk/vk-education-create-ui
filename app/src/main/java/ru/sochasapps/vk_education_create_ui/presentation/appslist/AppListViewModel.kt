@@ -1,4 +1,4 @@
-package ru.sochasapps.vk_education_create_ui.appslist
+package ru.sochasapps.vk_education_create_ui.presentation.appslist
 
 import android.util.Log
 import androidx.lifecycle.ViewModel
@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import ru.sochasapps.vk_education_create_ui.domain.appdetails.AppDetails
-import ru.sochasapps.vk_education_create_ui.domain.appdetails.MockData
 import ru.sochasapps.vk_education_create_ui.domain.applist.AppListRepository
 import javax.inject.Inject
 

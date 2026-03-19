@@ -1,4 +1,4 @@
-package ru.sochasapps.vk_education_create_ui.appslist
+package ru.sochasapps.vk_education_create_ui.presentation.appslist
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,8 +28,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
-import ru.sochasapps.vk_education_create_ui.domain.appdetails.AppDetails
-import ru.sochasapps.vk_education_create_ui.domain.appdetails.MockData
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

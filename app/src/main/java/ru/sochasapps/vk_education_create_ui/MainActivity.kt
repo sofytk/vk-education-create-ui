@@ -9,7 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import dagger.hilt.android.AndroidEntryPoint
-import ru.sochasapps.vk_education_create_ui.navigation.AppNavigation
+import ru.sochasapps.vk_education_create_ui.presentation.navigation.AppNavigation
 import ru.sochasapps.vk_education_create_ui.ui.theme.VkeducationcreateuiTheme
 
 @AndroidEntryPoint
