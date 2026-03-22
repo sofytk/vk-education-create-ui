@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import ru.sochasapps.vk_education_create_ui.domain.appdetails.AppDetails
 import ru.sochasapps.vk_education_create_ui.domain.applist.AppListRepository
+import ru.sochasapps.vk_education_create_ui.domain.applist.GetAppListUseCase
 import javax.inject.Inject
 
 
@@ -26,7 +27,7 @@ sealed interface AppListEvent {
 }
 
 @HiltViewModel
-class AppListViewModel @Inject constructor(private val repository: AppListRepository) : ViewModel() {
+class AppListViewModel @Inject constructor(private val getAppListUseCase: GetAppListUseCase) : ViewModel() {
 
     private val _state = MutableStateFlow<AppListState>(AppListState.Loading)
     val state = _state.asStateFlow()
@@ -44,8 +45,8 @@ class AppListViewModel @Inject constructor(private val repository: AppListReposi
             _state.value = AppListState.Loading
 
             try {
-                val result = repository.getAppList()
-                _state.value = AppListState.Content(result)
+                val result = getAppListUseCase()
+                result?.let { _state.value = AppListState.Content(it) }
             } catch (e: Exception) {
                 _state.value = AppListState.Error(e.message ?: "Неизвестная ошибка. Попробуйте позже")
                 _events.send(AppListEvent.ShowError(e.message ?: "Неизвестная ошибка. Попробуйте позже"))

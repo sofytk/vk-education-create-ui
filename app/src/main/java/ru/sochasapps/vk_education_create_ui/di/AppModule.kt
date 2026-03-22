@@ -1,10 +1,12 @@
 package ru.sochasapps.vk_education_create_ui.di
 
+import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import ru.sochasapps.vk_education_create_ui.data.AppDetailsMapper
+import ru.sochasapps.vk_education_create_ui.data.AppListApi
 import ru.sochasapps.vk_education_create_ui.domain.appdetails.AppDetailsRepository
 import ru.sochasapps.vk_education_create_ui.domain.appdetails.AppDetailsRepositoryImpl
 import ru.sochasapps.vk_education_create_ui.domain.appdetails.GetAppDetailsUseCase
@@ -29,16 +31,25 @@ object AppModule {
         return AppDetailsRepositoryImpl()
     }
 
-    @Provides
+    @Binds
     @Singleton
     fun provideAppListRepository(): AppListRepository {
-        return AppListRepositoryImpl(provideAppDetailsMapper())
+        return AppListRepositoryImpl(
+            provideAppDetailsMapper(),
+            api = provideAppListApi()
+        )
     }
 
     @Provides
     @Singleton
     fun provideAppDetailsMapper(): AppDetailsMapper {
         return AppDetailsMapper()
+    }
+
+    @Provides
+    @Singleton
+    fun provideAppListApi(): AppListApi {
+        return AppListApi()
     }
 
 }
