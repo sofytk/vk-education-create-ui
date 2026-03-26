@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import ru.sochasapps.vk_education_create_ui.domain.appdetails.AppDetails
+import ru.sochasapps.vk_education_create_ui.domain.appdetails.AppListItem
 import ru.sochasapps.vk_education_create_ui.domain.applist.AppListRepository
 import ru.sochasapps.vk_education_create_ui.domain.applist.GetAppListUseCase
 import javax.inject.Inject
@@ -17,7 +18,7 @@ import javax.inject.Inject
 
 sealed class AppListState{
     data object Loading : AppListState()
-    data class Content(val appsList : List<AppDetails>) : AppListState()
+    data class Content(val appsList : List<AppListItem>) : AppListState()
     data class Error(val message : String) : AppListState()
 }
 
@@ -46,7 +47,7 @@ class AppListViewModel @Inject constructor(private val getAppListUseCase: GetApp
 
             try {
                 val result = getAppListUseCase()
-                result?.let { _state.value = AppListState.Content(it) }
+                _state.value = AppListState.Content(result)
             } catch (e: Exception) {
                 _state.value = AppListState.Error(e.message ?: "Неизвестная ошибка. Попробуйте позже")
                 _events.send(AppListEvent.ShowError(e.message ?: "Неизвестная ошибка. Попробуйте позже"))

@@ -86,7 +86,6 @@ fun AppDetailsHeader(
     }
 }
 
-// Используем сериализованные имена категорий, которые приходят из API
 @Composable
 private fun getCategoryText(category: Category): String = when (category) {
     Category.APP -> "Приложения"
@@ -96,6 +95,9 @@ private fun getCategoryText(category: Category): String = when (category) {
     Category.EDUCATION -> "Образование"
     Category.ENTERTAINMENT -> "Развлечения"
     Category.MUSIC -> "Музыка"
+    Category.MEDIA -> "Фото и видео"
+    Category.LIFESTYLE -> "Образ жизни"
+    Category.CHAT -> "Общение"
     Category.VIDEO -> "Видео"
     Category.PHOTOGRAPHY -> "Фотография"
     Category.HEALTH -> "Здоровье"
@@ -109,6 +111,7 @@ private fun getCategoryText(category: Category): String = when (category) {
     Category.FOOD -> "Еда"
     Category.SHOPPING -> "Покупки"
     Category.UTILITIES -> "Утилиты"
+    Category.WEATHER -> "Погода"
 }
 
 @Preview

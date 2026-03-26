@@ -32,7 +32,10 @@ enum class Category {
     @SerialName("Фотография")
     PHOTOGRAPHY,
 
-    @SerialName("Здоровье")
+    @SerialName("Фото и видео")
+    MEDIA,
+
+    @SerialName("Здоровье и фитнес")
     HEALTH,
 
     @SerialName("Спорт")
@@ -41,7 +44,7 @@ enum class Category {
     @SerialName("Новости")
     NEWS,
 
-    @SerialName("Книги")
+    @SerialName("Книги и справочники")
     BOOKS,
 
     @SerialName("Бизнес")
@@ -53,15 +56,23 @@ enum class Category {
     @SerialName("Путешествия")
     TRAVEL,
 
-    @SerialName("Карты")
+    @SerialName("Навигация")
     MAPS,
 
-    @SerialName("Еда")
+    @SerialName("Еда и напитки")
     FOOD,
 
-    @SerialName("Покупки")
+    @SerialName("Шопинг")
     SHOPPING,
 
     @SerialName("Утилиты")
-    UTILITIES
+    UTILITIES,
+
+    @SerialName("Образ жизни")
+    LIFESTYLE,
+
+    @SerialName("Общение")
+    CHAT,
+    @SerialName("Погода")
+    WEATHER
 }

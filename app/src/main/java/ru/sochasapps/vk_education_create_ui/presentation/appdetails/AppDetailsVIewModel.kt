@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CoroutineScope
 import ru.sochasapps.vk_education_create_ui.domain.appdetails.GetAppDetailsUseCase
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.Channel.Factory.BUFFERED
@@ -25,7 +26,6 @@ class AppDetailsViewModel @Inject constructor(
 
     private val _events = Channel<AppDetailsEvent>(BUFFERED)
     val events = _events.receiveAsFlow()
-
 
 
     fun showUnderDevelopmentMessage() {
@@ -52,17 +52,20 @@ class AppDetailsViewModel @Inject constructor(
         }
         viewModelScope.launch {
             _state.value = AppDetailsState.Loading
-
-            getAppDetailsUseCase(id).collect { Log.i("RRRR", "app details $it") }
-            getAppDetailsUseCase(id).catch { e ->
+            try {
+                val appDetails = getAppDetailsUseCase(id)
+                _state.value = if (appDetails != null) {
+                    Log.i("RRRR", "Screnshot list: ${appDetails.screenshotUrlList}")
+                    AppDetailsState.Content(
+                        appDetails = appDetails,
+                        descriptionCollapsed = false
+                    )
+                } else {
+                    AppDetailsState.Error
+                }
+            } catch (e: Exception) {
+                Log.e("RRRR", e.message.toString())
                 _state.value = AppDetailsState.Error
-                Log.d("HOHOHO", "ERROR $e")
-            }.collect { appDetails ->
-                appDetails?.id?.let { Log.i("RRRR", "app details $it") }
-                _state.value = AppDetailsState.Content(
-                    appDetails = appDetails!!,
-                    descriptionCollapsed = false
-                )
             }
         }
     }
