@@ -21,8 +21,10 @@ fun AppDetailsScreen(
 ) {
     val state by viewModel.state.collectAsState()
 
-    LaunchedEffect(state) {
-        viewModel.getAppDetails(appId)
+    LaunchedEffect(appId) {
+        if (state is AppDetailsState.Loading) {
+            viewModel.getAppDetails(appId)
+        }
     }
 
     when (val currentState = state) {

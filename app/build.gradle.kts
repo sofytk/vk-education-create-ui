@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt.android)
     alias(libs.plugins.legacy.kapt)
+    alias(libs.plugins.kotlin.serialization)
 
 }
 
@@ -75,5 +76,10 @@ dependencies {
     implementation(libs.hilt.navigation.compose)
 
     implementation(libs.androidx.compose.material.icons.core)
+
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.kotlinx.serialization)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.okhttp)
 
 }

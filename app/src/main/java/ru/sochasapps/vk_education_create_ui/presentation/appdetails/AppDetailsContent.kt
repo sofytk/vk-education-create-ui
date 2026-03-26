@@ -43,10 +43,12 @@ fun AppDetailsContent(
                 .padding(horizontal = 16.dp)
         )
         Spacer(Modifier.height(12.dp))
-        ScreenshotsList(
-            screenshotUrlList = listOf("1", "2", "3"),
-            contentPadding = PaddingValues(horizontal = 16.dp),
-        )
+        content.appDetails.screenshotUrlList?.let {
+            ScreenshotsList(
+                screenshotUrlList = it,
+                contentPadding = PaddingValues(horizontal = 16.dp),
+            )
+        }
         Spacer(Modifier.height(12.dp))
         AppDescription(
             description = appDetails.description,
