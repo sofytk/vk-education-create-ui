@@ -1,5 +1,7 @@
 package ru.sochasapps.vk_education_create_ui.di
 
+import android.app.Application
+import androidx.room.Room
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Binds
 import dagger.Module
@@ -17,6 +19,9 @@ import ru.sochasapps.vk_education_create_ui.data.AppDetailsRepositoryImpl
 import ru.sochasapps.vk_education_create_ui.domain.appdetails.GetAppDetailsUseCase
 import ru.sochasapps.vk_education_create_ui.domain.applist.AppListRepository
 import ru.sochasapps.vk_education_create_ui.data.AppListRepositoryImpl
+import ru.sochasapps.vk_education_create_ui.data.local.AppDatabase
+import ru.sochasapps.vk_education_create_ui.data.local.AppDetailsDao
+import ru.sochasapps.vk_education_create_ui.data.local.AppDetailsEntityMapper
 import javax.inject.Singleton
 
 @Module
@@ -36,6 +41,28 @@ object AppModule {
 
     @Provides
     @Singleton
+    fun provideDatabase(app: Application): AppDatabase {
+        return Room.databaseBuilder(
+            app,
+            AppDatabase::class.java,
+            AppDatabase.DATABASE_NAME
+        ).build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideAppDetailsDao(database: AppDatabase): AppDetailsDao {
+        return database.appDetailsDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideAppDetailsEntityMapper(): AppDetailsEntityMapper {
+        return AppDetailsEntityMapper()
+    }
+
+    @Provides
+    @Singleton
     fun provideAppApi(retrofit: Retrofit): AppApi {
         return retrofit.create(AppApi::class.java)
     }
@@ -48,17 +75,19 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideAppDetailsRepository(): AppDetailsRepository {
-        return AppDetailsRepositoryImpl(provideAppApi(provideRetrofit()),
-            provideAppDetailsMapper())
+    fun provideAppDetailsRepository(api: AppApi,
+                                     dao: AppDetailsDao,
+                                     mapper: AppDetailsMapper,
+                                     entityMapper: AppDetailsEntityMapper): AppDetailsRepository {
+        return AppDetailsRepositoryImpl(api, mapper, entityMapper, dao)
     }
 
     @Provides
     @Singleton
-    fun provideAppListRepository(): AppListRepository {
+    fun provideAppListRepository(api: AppApi, mapper: AppListItemMapper): AppListRepository {
         return AppListRepositoryImpl(
-            provideAppItemMapper(),
-            api = provideAppApi(provideRetrofit())
+            mapper,
+            api
         )
     }
 
