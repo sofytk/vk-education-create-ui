@@ -22,7 +22,8 @@ import ru.sochasapps.vk_education_create_ui.domain.appdetails.Category
 @Composable
 fun AppListItem(
     app: AppDetails,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onLogoClick: () -> Unit
 ) {
     Surface(
         modifier = Modifier
@@ -46,7 +47,10 @@ fun AppListItem(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(128.dp)
-                    .clip(RoundedCornerShape(16.dp)),
+                    .clip(RoundedCornerShape(16.dp))
+                    .clickable(
+                        onClick = onLogoClick
+                    )
             )
 
             Spacer(modifier = Modifier.width(16.dp))

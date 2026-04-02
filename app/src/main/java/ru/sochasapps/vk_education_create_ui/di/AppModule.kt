@@ -7,6 +7,8 @@ import dagger.hilt.components.SingletonComponent
 import ru.sochasapps.vk_education_create_ui.domain.appdetails.AppDetailsRepository
 import ru.sochasapps.vk_education_create_ui.domain.appdetails.AppDetailsRepositoryImpl
 import ru.sochasapps.vk_education_create_ui.domain.appdetails.GetAppDetailsUseCase
+import ru.sochasapps.vk_education_create_ui.domain.applist.AppListRepository
+import ru.sochasapps.vk_education_create_ui.domain.applist.AppListRepositoryImpl
 import javax.inject.Singleton
 
 @Module
@@ -25,4 +27,11 @@ object AppModule {
     fun provideAppDetailsRepository(): AppDetailsRepository {
         return AppDetailsRepositoryImpl()
     }
+
+    @Provides
+    @Singleton
+    fun provideAppListRepository(): AppListRepository {
+        return AppListRepositoryImpl()
+    }
+
 }
