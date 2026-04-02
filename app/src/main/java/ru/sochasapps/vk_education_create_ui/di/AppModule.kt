@@ -1,0 +1,28 @@
+package ru.sochasapps.vk_education_create_ui.di
+
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import ru.sochasapps.vk_education_create_ui.domain.appdetails.AppDetailsRepository
+import ru.sochasapps.vk_education_create_ui.domain.appdetails.AppDetailsRepositoryImpl
+import ru.sochasapps.vk_education_create_ui.domain.appdetails.GetAppDetailsUseCase
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+object AppModule {
+
+
+    @Provides
+    @Singleton
+    fun provideGetAppDetailsUseCase(repository: AppDetailsRepository): GetAppDetailsUseCase {
+        return GetAppDetailsUseCase(repository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAppDetailsRepository(): AppDetailsRepository {
+        return AppDetailsRepositoryImpl()
+    }
+}
