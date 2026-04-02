@@ -14,11 +14,15 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import ru.sochasapps.vk_education_create_ui.domain.appdetails.AppDetailsRepository
+import ru.sochasapps.vk_education_create_ui.domain.appdetails.ToggleWishlistUseCase
 import javax.inject.Inject
 
 @HiltViewModel
 class AppDetailsViewModel @Inject constructor(
-    private val getAppDetailsUseCase: GetAppDetailsUseCase
+    private val getAppDetailsUseCase: GetAppDetailsUseCase,
+    private val toggleWishlistUseCase: ToggleWishlistUseCase,
+    private val repository: AppDetailsRepository
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<AppDetailsState>(AppDetailsState.Loading)
@@ -26,6 +30,8 @@ class AppDetailsViewModel @Inject constructor(
 
     private val _events = Channel<AppDetailsEvent>(BUFFERED)
     val events = _events.receiveAsFlow()
+
+    private var appId: String = ""
 
 
     fun showUnderDevelopmentMessage() {
@@ -50,6 +56,9 @@ class AppDetailsViewModel @Inject constructor(
             _state.value = AppDetailsState.Error
             return
         }
+
+        this.appId = id
+
         viewModelScope.launch {
             _state.value = AppDetailsState.Loading
             try {
@@ -63,10 +72,40 @@ class AppDetailsViewModel @Inject constructor(
                 } else {
                     AppDetailsState.Error
                 }
+                observeAppDetails()
             } catch (e: Exception) {
                 Log.e("RRRR", e.message.toString())
                 _state.value = AppDetailsState.Error
             }
+        }
+    }
+
+    private fun observeAppDetails() {
+        viewModelScope.launch {
+            repository.observeAppDetails(appId)
+                .catch { e ->
+                    Log.e("RRRR", "Observe error: ${e.message}")
+                    _state.value = AppDetailsState.Error
+                }
+                .collect { appDetails ->
+                    val currentState = _state.value
+                    if (currentState is AppDetailsState.Content) {
+                        _state.value = currentState.copy(
+                            appDetails = appDetails
+                        )
+                    } else {
+                        _state.value = AppDetailsState.Content(
+                            appDetails = appDetails,
+                            descriptionCollapsed = false
+                        )
+                    }
+                }
+        }
+    }
+
+    fun toggleWishlist() {
+        viewModelScope.launch {
+            toggleWishlistUseCase(appId)
         }
     }
 }
