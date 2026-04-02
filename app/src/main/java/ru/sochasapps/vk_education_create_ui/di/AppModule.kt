@@ -2,6 +2,8 @@ package ru.sochasapps.vk_education_create_ui.di
 
 import android.app.Application
 import androidx.room.Room
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Binds
 import dagger.Module
@@ -22,6 +24,7 @@ import ru.sochasapps.vk_education_create_ui.data.AppListRepositoryImpl
 import ru.sochasapps.vk_education_create_ui.data.local.AppDatabase
 import ru.sochasapps.vk_education_create_ui.data.local.AppDetailsDao
 import ru.sochasapps.vk_education_create_ui.data.local.AppDetailsEntityMapper
+import ru.sochasapps.vk_education_create_ui.domain.appdetails.ToggleWishlistUseCase
 import javax.inject.Singleton
 
 @Module
@@ -39,6 +42,12 @@ object AppModule {
             .build()
     }
 
+    private val migration_1_2 = object : Migration(1, 2) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL("ALTER TABLE app_details ADD COLUMN isInWishlist INTEGER NOT NULL DEFAULT 0")
+        }
+    }
+
     @Provides
     @Singleton
     fun provideDatabase(app: Application): AppDatabase {
@@ -46,7 +55,7 @@ object AppModule {
             app,
             AppDatabase::class.java,
             AppDatabase.DATABASE_NAME
-        ).build()
+        ).addMigrations(migration_1_2).build()
     }
 
     @Provides
@@ -71,6 +80,12 @@ object AppModule {
     @Singleton
     fun provideGetAppDetailsUseCase(repository: AppDetailsRepository): GetAppDetailsUseCase {
         return GetAppDetailsUseCase(repository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideToggleUseCase(repository: AppDetailsRepository): ToggleWishlistUseCase {
+        return ToggleWishlistUseCase(repository)
     }
 
     @Provides

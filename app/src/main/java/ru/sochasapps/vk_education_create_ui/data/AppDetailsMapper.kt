@@ -12,6 +12,6 @@ class AppDetailsMapper {
         size = dto.size.toFloat(),
         iconUrl = dto.icon,
         screenshotUrlList = dto.screenshots,
-        description = dto.description,
+        description = dto.description
     )
 }

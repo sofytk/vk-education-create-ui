@@ -40,11 +40,12 @@ fun AppDetailsScreen(
             AppDetailsContent(
                 content = currentState,
                 onBackClick = { onBackClick() },
-                onShareClick = {  },
-                onInstallClick = {  },
-                onReadMoreClick = {  },
-                onDeveloperClick = {  },
-                modifier = Modifier.fillMaxSize()
+                onShareClick = { },
+                onInstallClick = { },
+                onReadMoreClick = { },
+                onDeveloperClick = { },
+                modifier = Modifier.fillMaxSize(),
+                onWishlistClick = { viewModel.toggleWishlist() }
             )
         }
         is AppDetailsState.Error -> {

@@ -17,6 +17,7 @@ fun AppDetailsContent(
     content: AppDetailsState.Content,
     onBackClick: () -> Unit,
     onShareClick: () -> Unit,
+    onWishlistClick: () -> Unit,
     onInstallClick: () -> Unit,
     onReadMoreClick: () -> Unit,
     onDeveloperClick: () -> Unit,
@@ -29,6 +30,8 @@ fun AppDetailsContent(
         Toolbar(
             onBackClick = onBackClick,
             onShareClick = onShareClick,
+            onWishlistClick = onWishlistClick,
+            isInWishlist = content.appDetails.isInWishlist,
         )
         Spacer(Modifier.height(8.dp))
         AppDetailsHeader(
